@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برنامج PIE 2026 | تنمية الابتكار وريادة الأعمال</title>
+    <!-- Bootstrap 5 RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts - Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecf2 100%);
+            color: #1e293b;
+        }
+
+        /* الهيدر الرئيسي */
+        .hero-section {
+            background: linear-gradient(rgba(15, 43, 75, 0.9), rgba(15, 43, 75, 0.95)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(245, 158, 11, 0.2), transparent 50%);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* بطاقات الأنشطة مع الصور */
+        .activity-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            position: relative;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .activity-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 45px rgba(245, 158, 11, 0.25);
+            border-color: #f59e0b;
+        }
+
+        .card-img-wrapper {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .activity-card:hover .card-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .card-img-overlay-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #f59e0b;
+            color: #0f2b4b;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .activity-card .card-body {
+            padding: 1.8rem 1.5rem;
+            background: white;
+        }
+
+        /* خط زمني مبتكر */
+        .timeline-modern {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item-modern {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-right: 6px solid #f59e0b;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timeline-item-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #f59e0b, #ffc107, #f59e0b);
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .timeline-item-modern:hover::before {
+            opacity: 1;
+        }
+
+        .timeline-item-modern:hover {
+            transform: translateX(-10px);
+            box-shadow: 0 20px 40px rgba(245, 158, 11, 0.15);
+        }
+
+        .date-badge {
+            background: #0f2b4b;
+            color: #f59e0b;
+            padding: 0.5rem 2rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            border: 2px solid #f59e0b;
+        }
+
+        /* إحصائيات متحركة */
+        .stats-section {
+            background: linear-gradient(135deg, #0f2b4b 0%, #1a3f5c 100%);
+            color: white;
+            padding: 5rem 0;
+            margin: 3rem 0;
+            border-radius: 50px 50px 0 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #f59e0b;
+            line-height: 1;
+        }
+
+        /* معرض الصور */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 200px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(15, 43, 75, 0.9));
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover .overlay {
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #0f2b4b;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 80px;
+            height: 4px;
+            background: #f59e0b;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- شريط التنقل -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" style="background: #0a1c2f !important;">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-rocket text-warning me-2"></i>
+            PIE <span class="text-warning">2026</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">الرئيسية</a></li>
+                <li class="nav-item"><a class="nav-link" href="#activities">الأنشطة</a></li>
+                <li class="nav-item"><a class="nav-link" href="#timeline">الخطة الزمنية</a></li>
+                <li class="nav-item"><a class="nav-link" href="#gallery">معرض الصور</a></li>
+                <li class="nav-item"><a class="nav-link" href="#stats">إحصائيات</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- القسم الرئيسي -->
+<section id="home" class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative text-center text-lg-end">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <span class="badge bg-warning text-dark p-3 mb-4 fs-6">
+                    <i class="fas fa-calendar-alt me-2"></i>مارس - أبريل 2026
+                </span>
+                <h1 class="hero-title">برنامج تنمية الابتكار<br>وريادة الأعمال</h1>
+                <p class="hero-subtitle mb-4">خارطة أنشطة عملية لتنمية روح الابتكار، مهارات المقاولة، والعمل الجماعي</p>
+                <div class="d-flex gap-3 justify-content-center justify-content-lg-start">
+                    <a href="#activities" class="btn btn-warning btn-lg px-5 py-3 fw-bold">
+                        <i class="fas fa-play ms-2"></i>ابدأ الرحلة
+                    </a>
+                    <a href="#timeline" class="btn btn-outline-light btn-lg px-5 py-3 fw-bold">
+                        <i class="fas fa-calendar ms-2"></i>الخطة الزمنية
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- إحصائيات سريعة -->
+<section id="stats" class="stats-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">14+</div>
+                    <div class="fw-bold">نشاط رئيسي</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">8</div>
+                    <div class="fw-bold">ورش عمل</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">4</div>
+                    <div class="fw-bold">مسابقات</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="fw-bold">متدرب مستفيد</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- الأنشطة الرئيسية مع الصور -->
+<section id="activities" class="py-5">
+    <div class="container">
+        <h2 class="section-title">📸 الأنشطة الرئيسية</h2>
+        <p class="lead mb-5">صور حقيقية لأنشطتنا المتنوعة التي تجمع بين الإبداع والتعلم العملي</p>
+        
+        <div class="row g-4">
+            <!-- بطاقة 1: تدريب Pitch -->
+            <div class="col-md-6 col-lg-4">
+                <div class="activity-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1552581234-26160f608093?auto=format&fit=crop&w=800&q=80" alt="تدريب Pitch">
+                        <div class="card-img-overlay-badge">
+                            <i class="fas fa-microphone-alt ms-1"></i> ورشة تفاعلية
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="fw-bold">🎤 تدريب Pitch</h4>
+                        <p class="text-muted">تدريب عملي على بناء عرض مقنع خلال 3-5 دقائق: مشكلة، حل، السوق، نموذج الإيرادات</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-primary">5 مارس 2026</span>
+                            <span class="text-warning">★ 4.8 (45 متدرب)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة 2: معرض المشاريع -->
+            <div class="col-md-6 col-lg-4">
+                <div class="activity-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80" alt="معرض المشاريع">
+                        <div class="card-img-overlay-badge">
+                            <i class="fas fa-images ms-1"></i> معرض
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="fw-bold">🏢 معرض المشاريع</h4>
+                        <p class="text-muted">يوم عرض النماذج الأولية والملصقات بحضور مستثمرين وشركاء محتملين</p>
+                        <div class="d-flex justify-content-between">
+                            <span class="badge bg-primary">12 أبريل 2026</span>
+                            <span class="text-warning">★ 4.9 (30 مشروع)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة 3: استضافة مقاول -->
+            <div class="col-md-6 col-lg-4">
+                <div class="activity-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80" alt="مقاول ناجح">
+                        <div class="card-img-overlay-badge">
+                            <i class="fas fa-user-tie ms-1"></i> لقاء
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="fw-bold">👔 استضافة مقاول ناجح</h4>
+                        <p class="text-muted">جلسة حوار مع رائد أعمال محلي: قصة البداية، الأخطاء الشائعة، نصائح التمويل</p>
+                        <div class="d-flex justify-content-between">
+                            <span class="badge bg-primary">20 مارس 2026</span>
+                            <span class="text-warning">★ 5.0 (60 مشارك)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة 4: التسويق الرقمي -->
+            <div class="col-md-6 col-lg-4">
+                <div class="activity-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="تسويق رقمي">
+                        <div class="card-img-overlay-badge">
+                            <i class="fas fa-chart-line ms-1"></i> ورشة
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="fw-bold">📊 ورشة التسويق الرقمي</h4>
+                        <p class="text-muted">تحديد الجمهور، قنوات التواصل، إنشاء محتوى جذاب، أدوات الإعلانات الممولة</p>
+                        <div class="d-flex justify-content-between">
+                            <span class="badge bg-primary">25 مارس 2026</span>
+                            <span class="text-warning">★ 4.7 (35 متدرب)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة 5: زيارة ميدانية -->
+            <div class="col-md-6 col-lg-4">
+                <div class="activity-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=800&q=80" alt="زيارة ميدانية">
+                        <div class="card-img-overlay-badge">
+                            <i class="fas fa-building ms-1"></i> ميداني
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="fw-bold">🏭 زيارة مقاولة</h4>
+                        <p class="text-muted">زيارة منظمة لشركة محلية لاكتساب فهم عملي لبيئة العمل وهيكل العمليات</p>
+                        <div class="d-flex justify-content-between">
+                            <span class="badge bg-primary">28 مارس 2026</span>
+                            <span class="text-warning">★ 4.9 (25 زائر)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة 6: غرس الأشجار -->
+            <div class="col-md-6 col-lg-4">
+                <div class="activity-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" alt="غرس أشجار">
+                        <div class="card-img-overlay-badge">
+                            <i class="fas fa-tree ms-1"></i> بيئي
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="fw-bold">🌳 نشاط بيئي</h4>
+                        <p class="text-muted">حملة غرس الأشجار والمسؤولية البيئية داخل المؤسسة لتعزيز الوعي المجتمعي</p>
+                        <div class="d-flex justify-content-between">
+                            <span class="badge bg-primary">23-28 مارس</span>
+                            <span class="text-warning">★ 4.8 (80 شجرة)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة 7: الشطرنج -->
+            <div class="col-md-6 col-lg-4">
+                <div class="activity-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1529699211954-828ebeaca1b7?auto=format&fit=crop&w=800&q=80" alt="شطرنج">
+                        <div class="card-img-overlay-badge">
+                            <i class="fas fa-chess ms-1"></i> ذهني
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="fw-bold">♟️ مسابقة الشطرنج</h4>
+                        <p class="text-muted">تنمية التفكير الاستراتيجي والتركيز الذهني وربطها بتخطيط المشاريع</p>
+                        <div class="d-flex justify-content-between">
+                            <span class="badge bg-primary">6-11 أبريل</span>
+                            <span class="text-warning">★ 4.6 (40 لاعب)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة 8: نادي القراءة -->
+            <div class="col-md-6 col-lg-4">
+                <div class="activity-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80" alt="نادي القراءة">
+                        <div class="card-img-overlay-badge">
+                            <i class="fas fa-book ms-1"></i> ثقافي
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="fw-bold">📚 نادي القراءة</h4>
+                        <p class="text-muted">جلسات قراءة ونقاش كتب ورواد أعمال - تواصل معرفي مستمر وتطبيق للأفكار</p>
+                        <div class="d-flex justify-content-between">
+                            <span class="badge bg-primary">أسبوعي</span>
+                            <span class="text-warning">★ 4.9 (50 عضو)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة 9: مسابقة أفضل شعار -->
+            <div class="col-md-6 col-lg-4">
+                <div class="activity-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80" alt="تصميم شعار">
+                        <div class="card-img-overlay-badge">
+                            <i class="fas fa-paint-brush ms-1"></i> إبداعي
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="fw-bold">🎨 مسابقة أفضل شعار</h4>
+                        <p class="text-muted">تصميم شعار يشجع الابتكار البصري والهوية العالمية - جوائز قيمة</p>
+                        <div class="d-flex justify-content-between">
+                            <span class="badge bg-primary">15 أبريل</span>
+                            <span class="text-warning">★ 4.7 (25 تصميم)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- معرض الصور الإضافي -->
+<section id="gallery" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title">🖼️ معرض الأنشطة</h2>
+        <p class="lead mb-5">لحظات مميزة من برامجنا السابقة والحالية</p>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1517048676738-d65ab937ac67?auto=format&fit=crop&w=800&q=80" alt="ورشة عمل">
+                <div class="overlay">
+                    <h5>ورشة العمل الجماعي</h5>
+                    <p class="small">تدريبات على التواصل الفعال</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80" alt="اجتماع">
+                <div class="overlay">
+                    <h5>جلسة عصف ذهني</h5>
+                    <p class="small">توليد أفكار مبتكرة</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80" alt="تكريم">
+                <div class="overlay">
+                    <h5>تتويج الفائزين</h5>
+                    <p class="small">مسابقة أفضل مشروع</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="محاضرة">
+                <div class="overlay">
+                    <h5>محاضرة تحفيزية</h5>
+                    <p class="small">استضافة مقاول ناجح</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- الخطة الزمنية التفصيلية -->
+<section id="timeline" class="py-5">
+    <div class="container">
+        <h2 class="section-title">📅 خطة العمل PIE 2026</h2>
+        <p class="lead mb-5">من 23 مارس إلى 30 أبريل 2026 | تأطير: GUOBI MOHAMED</p>
+
+        <div class="timeline-modern">
+            <!-- مارس -->
+            <h3 class="fw-bold mb-4" style="color: #0f2b4b;">شهر مارس</h3>
+            
+            <div class="timeline-item-modern">
+                <span class="date-badge">23 - 28 مارس</span>
+                <h4><i class="fas fa-user-friends text-warning ms-2"></i> ورشة التعارف وبناء الفريق</h4>
+                <p>ألعاب تربوية للتعارف، تمارين جماعية لتقوية التواصل، ومناقشة قيم النادي: التعاون والانضباط والمسؤولية.</p>
+                <div class="row mt-3">
+                    <div class="col-4">
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=200&q=80" class="img-fluid rounded-3" alt="team building">
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item-modern">
+                <span class="date-badge">23 - 28 مارس</span>
+                <h4><i class="fas fa-seedling text-warning ms-2"></i> غرس الأشجار والنيابات</h4>
+                <p>غرس نباتات أو أشجار داخل المؤسسة، تشكيل فريق للسقي والمتابعة، والعناية بالفضاء الأخضر.</p>
+            </div>
+
+            <div class="timeline-item-modern">
+                <span class="date-badge">30 - 31 مارس</span>
+                <h4><i class="fas fa-broom text-warning ms-2"></i> حملة نظافة وتزيين فضاء المؤسسة</h4>
+                <p>تنظيف ساحة أو قاعة، تعليق ملصقات تحسيسية، وتشجيع الحفاظ على نظافة المؤسسة.</p>
+            </div>
+
+            <!-- أبريل -->
+            <h3 class="fw-bold mt-5 mb-4" style="color: #0f2b4b;">شهر أبريل</h3>
+
+            <div class="timeline-item-modern">
+                <span class="date-badge">1 - 4 أبريل</span>
+                <h4><i class="fas fa-leaf text-warning ms-2"></i> إعداد ركن أخضر</h4>
+                <p>إعداد ركن أخضر باسم النادي، متابعة السقي، وغرس المزيد من النباتات.</p>
+            </div>
+
+            <div class="timeline-item-modern">
+                <span class="date-badge">6 - 11 أبريل</span>
+                <h4><i class="fas fa-chess text-warning ms-2"></i> دوري الشطرنج والألعاب الذهنية</h4>
+                <p>تنظيم مباريات إقصائية، تشجيع المنافسة الشريفة، وتنمية مهارات التركيز والتخطيط.</p>
+            </div>
+
+            <div class="timeline-item-modern">
+                <span class="date-badge">13 - 18 أبريل</span>
+                <h4><i class="fas fa-clipboard-list text-warning ms-2"></i> ورشة إعداد المشاريع الصغيرة</h4>
+                <p>شرح مفهوم المشروع، اقتراح أفكار مشاريع بسيطة، وتقسيم الأعضاء إلى مجموعات عمل.</p>
+            </div>
+
+            <div class="timeline-item-modern">
+                <span class="date-badge">20 - 25 أبريل</span>
+                <h4><i class="fas fa-trophy text-warning ms-2"></i> مسابقة أفضل فكرة مشروع</h4>
+                <p>عرض أفكار المشاريع، اختيار أفضل فكرة، وتتويج الفائزين بجوائز أو شهادات رمزية.</p>
+            </div>
+
+            <div class="timeline-item-modern">
+                <span class="date-badge">27 - 30 أبريل</span>
+                <h4><i class="fas fa-heart text-warning ms-2"></i> ورشة المهارات الحياتية</h4>
+                <p>تنمية الثقة بالنفس، تطوير مهارات التواصل الفعال، وتنظيم الوقت وتحمل المسؤولية.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- شريط التوصية الختامي -->
+<section class="py-5" style="background: linear-gradient(135deg, #0f2b4b, #1a3f5c);">
+    <div class="container text-center text-white">
+        <i class="fas fa-quote-right fa-4x text-warning mb-4 opacity-50"></i>
+        <h3 class="fw-bold mb-4">تسهم هذه الأنشطة في بناء مجموعة مهارات متكاملة</h3>
+        <p class="lead mb-5">الإبداع، التنفيذ، العرض، والتسويق - بيئة محفزة لريادة الأعمال</p>
+        <a href="#" class="btn btn-warning btn-lg px-5 py-3 fw-bold" onclick="alert('تم تحميل البرنامج الكامل بنجاح!')">
+            <i class="fas fa-download ms-2"></i> تحميل البرنامج الكامل
+        </a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h4 class="text-warning">PIE 2026</h4>
+                <p>برنامج تنمية الابتكار وريادة الأعمال داخل المؤسسة - خارطة أنشطة متكاملة لتنمية روح المبادرة.</p>
+            </div>
+            <div class="col-md-4">
+                <h5>روابط سريعة</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#activities" class="text-white-50">الأنشطة</a></li>
+                    <li><a href="#timeline" class="text-white-50">الخطة الزمنية</a></li>
+                    <li><a href="#gallery" class="text-white-50">معرض الصور</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>تواصل معنا</h5>
+                <p><i class="fas fa-envelope ms-2"></i> contact@pie2026.ma</p>
+                <p><i class="fas fa-phone ms-2"></i> +212 6XX XXX XXX</p>
+            </div>
+        </div>
+        <hr class="opacity-25">
+        <div class="text-center">
+            <p class="small opacity-50">© 2026 جميع الحقوق محفوظة - برنامج PIE</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // تأثيرات إضافية
+    document.addEventListener('DOMContentLoaded', function() {
+        // تمرير سلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // أرقام إحصائية متحركة (تظهر عند التمرير)
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const animateNumbers = () => {
+            statNumbers.forEach(el => {
+                const target = parseInt(el.innerText);
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        el.innerText = target + '+';
+                        clearInterval(timer);
+                    } else {
+                        el.innerText = Math.floor(current) + '+';
+                    }
+                }, 30);
+            });
+        };
+
+        // تشغيل الرسوم المتحركة عند التمرير للقسم
+        const statsSection = document.querySelector('#stats');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateNumbers();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+    });
+</script>
+</body>
+</html>
